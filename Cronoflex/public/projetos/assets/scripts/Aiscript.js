@@ -1,4 +1,5 @@
 //Criando o cliente
+/* O cliente está estático, o ideal seria esse cliente sendo passado por meio de um atributo, aproveitando o próposito apresentado da aplicação no readme.md */
 const cliente = {
   id: 1,
   nome: "ClienteTeste",
@@ -28,6 +29,8 @@ let captureElement = document.getElementById("CronoContent");
 let choresList = document.createElement('ul');
 
 function createButton() {
+      /* VAR é um uso inapropriado em javascript por possuir regras de escopo antigas e confusas, podendo causar bugs acidentais. O ideal é utilizar let ou const
+    O var não respeita escopos menores, vazando dados e podendo causar reescritas indetectáveis */
   var button = document.getElementById("SeeChores");
 
   if (!button) {

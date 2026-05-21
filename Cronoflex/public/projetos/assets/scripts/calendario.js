@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (!usuario) {
         alert('Nenhum usuário autenticado encontrado.');
+        /* window é deprecado e voltado somente para browsers. O ideal é utilizar o atributo globalThis por ser a maneira universal de acessar objetos por todo o ambiente javascript. */
         window.location.href = '../login/login.html';
         return;
     }
@@ -61,6 +62,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
             day.addEventListener("click", (e) => {
                 const dataSelecionada = e.currentTarget.getAttribute("data-date");
+                /* As boas práticas de javascript recomendam utilizar a tag .dataset ao invés de getAttribute() por ter uma semantica melhorada, consistencia de código e conversão automatica
+                const dataSelecionada = e.dataset.data-date;
+                */
+               /* window é deprecado e voltado somente para browsers. O ideal é utilizar o atributo globalThis por ser a maneira universal de acessar objetos por todo o ambiente javascript. */
                 window.location.href = `adicionar-tarefas.html?date=${dataSelecionada}`;
             });
         });
@@ -111,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 tarefas = tarefas.filter(tarefa => tarefa.frequencia === "mensal");
             }
         }
-
+        /* Ideal trocar para um loop for of que é simplificado e utiliza do iterador do javascript */
         for (let i = 0; i < tarefas.length; i++) {
             const tarefa = tarefas[i];
 

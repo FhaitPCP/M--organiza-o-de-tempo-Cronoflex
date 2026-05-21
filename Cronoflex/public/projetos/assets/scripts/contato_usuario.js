@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', function () {
     loadData();
 
     document.getElementById('add-new').addEventListener('click', function () {
+        /* window é deprecado e voltado somente para browsers. O ideal é utilizar o atributo globalThis por ser a maneira universal de acessar objetos por todo o ambiente javascript. */
         window.location.href = 'cadastro_contato_user.html';
     });
 });
@@ -11,6 +12,8 @@ function loadData() {
     tbody.innerHTML = ''; // Limpa o conteúdo da tabela
 
     const user = JSON.parse(localStorage.getItem('loggedInUser'));
+    /* Prefira utilizar o acesso condicional opcional pois ele não gera erros caso algum valor seja null ou undefined. Além disso, ele também melhora a leitura do código
+    Exemplo: if(user?.contatos) */
     if (user && user.contatos) {
         user.contatos.forEach((item, index) => {
             const row = document.createElement('tr');
@@ -32,7 +35,7 @@ function loadData() {
         console.error('Nenhum contato encontrado para o usuário logado.');
     }
 }
-
+/* window é deprecado e voltado somente para browsers. O ideal é utilizar o atributo globalThis por ser a maneira universal de acessar objetos por todo o ambiente javascript. */
 window.deleteData = function (index) {
     let user = JSON.parse(localStorage.getItem('loggedInUser'));
     user.contatos.splice(index, 1);
@@ -41,7 +44,7 @@ window.deleteData = function (index) {
 
     loadData();
 }
-
+/* window é deprecado e voltado somente para browsers. O ideal é utilizar o atributo globalThis por ser a maneira universal de acessar objetos por todo o ambiente javascript. */
 window.editData = function (index) {
     const user = JSON.parse(localStorage.getItem('loggedInUser'));
     const item = user.contatos[index];
